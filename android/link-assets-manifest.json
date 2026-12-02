@@ -1,0 +1,21 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/RobotoSlab-Bold.ttf",
+      "sha1": "3435877563a0363cec5766894fe9535ae2eabcea"
+    },
+    {
+      "path": "assets/fonts/RobotoSlab-Medium.ttf",
+      "sha1": "7363a9f6f5becb392fdb1d10956063ce93efbeab"
+    },
+    {
+      "path": "assets/fonts/RobotoSlab-Regular.ttf",
+      "sha1": "7531929f4136b451e787a06153a46a198509adcd"
+    },
+    {
+      "path": "assets/fonts/RobotoSlab-SemiBold.ttf",
+      "sha1": "e0478d940025bdeda2c6cef3328e943574ddf040"
+    }
+  ]
+}

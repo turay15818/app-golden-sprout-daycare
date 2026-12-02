@@ -1,0 +1,60 @@
+# Every push to main builds the iPhone app and sends it to TestFlight.
+name: iOS to TestFlight
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also from the Actions tab: "Run workflow"
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # Apple only accepts builds made with its newest Xcode.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Write the app's server address
+        run: |
+          printf 'DEV_HOST=%s\nPRODUCTION_HOST=%s\n' "${{ vars.PRODUCTION_HOST }}" "${{ vars.PRODUCTION_HOST }}" > .env
+
+      - name: Install JavaScript packages
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - uses: actions/cache@v4
+        with:
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock') }}
+          restore-keys: pods-${{ runner.os }}-
+
+      - name: Install iOS pods
+        working-directory: ios
+        run: bundle exec pod install
+
+      - name: Build and upload to TestFlight
+        working-directory: ios
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_BASE64: ${{ secrets.ASC_KEY_BASE64 }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: bundle exec fastlane beta
