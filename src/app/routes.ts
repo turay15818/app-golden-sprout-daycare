@@ -31,6 +31,8 @@ export type RootParams = {
   Story: undefined
   PickupPass: undefined
   Collectors: undefined
+  IdCard: undefined
+  Alerts: undefined
   Receipt: { receiptId: ReceiptId }
   Event: { eventId: string }
   Pay: { invoiceId: InvoiceId } | undefined

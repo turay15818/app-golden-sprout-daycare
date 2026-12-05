@@ -33,6 +33,7 @@ export function AppStateProvider({ container, children: tree }: { container: Con
     const list = await container.listChildren.execute(s.guardian.id)
     setKids(list)
     setChildId((cur) => cur ?? list[0]?.id ?? null)
+    void container.push.register()
   }, [container])
 
   // The server ended this sign-in (another phone, or the nursery switched the account off): back to the sign-in screen.
@@ -51,7 +52,7 @@ export function AppStateProvider({ container, children: tree }: { container: Con
     child: kids.find((k) => k.id === childId) ?? null,
     selectChild: setChildId,
     signedIn: (s) => { void hydrate(s) },
-    signOut: async () => { await container.signIn.signOut(); await hydrate(null) },
+    signOut: async () => { await container.push.unregister(); await container.signIn.signOut(); await hydrate(null) },
   }), [container, booting, onboarded, session, kids, childId, hydrate])
 
   return <Ctx.Provider value={value}>{tree}</Ctx.Provider>

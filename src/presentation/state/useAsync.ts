@@ -23,7 +23,7 @@ export function useAsync<T>(load: () => Promise<T>, deps: ReadonlyArray<unknown>
       // A refusal the server worded for parents (e.g. "Fees are shown to the billing contact") is shown as is; anything else is a connection problem.
       const x = e as { status?: number; message?: string }
       const said = typeof x?.status === 'number' && ((x.status >= 400 && x.status < 500) || x.status === 501) && x.status !== 401 && x.status !== 429 && x.message
-      if (alive.current && mine === ticket.current) setError(said ? x.message! : 'We could not load this. Check your connection and try again.')
+      if (alive.current && mine === ticket.current) setError(said ? x.message! : x?.status === 0 || x?.status === undefined ? 'We could not reach the nursery. Check your connection and try again.' : `The nursery's server had a problem (${x.status}). Please try again in a moment.`)
     } finally {
       if (alive.current && mine === ticket.current) { setLoading(false); setRefreshing(false) }
     }

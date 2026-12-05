@@ -48,6 +48,7 @@ export function MoreScreen() {
           <Row icon="stethoscope" title="Health and safety" detail="Incidents, medicine, immunisations" onPress={() => navigation.navigate('Health')} />
           <Row icon="salad" title="Meals and naps" detail="Menu, allergens and routine trends" onPress={() => navigation.navigate('Insights')} />
           <Row icon="images" title="Moments" detail="Photos and videos from the room" onPress={() => navigation.navigate('Moments')} />
+          <Row icon="id-card" title={`${child?.firstName ?? 'Their'}'s ID card`} detail="The school card, front and back" onPress={() => navigation.navigate('IdCard')} />
           <Row icon="qr-code" title="Pickup pass" detail="Show this at the door" onPress={() => navigation.navigate('PickupPass')} />
           <Row icon="shield-check" title="Who can collect" detail="Approved adults and the door password" onPress={() => navigation.navigate('Collectors')} />
           <Row icon="calendar-x" title="Report an absence" detail="Tell the room before they plan the day" onPress={() => navigation.navigate('Absence')} />

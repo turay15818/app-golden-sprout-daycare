@@ -27,6 +27,7 @@ const DAY = 86_400_000
 
 export function TodayScreen() {
   const { container, child, session } = useApp()
+  const { c } = useTheme()
   const navigation = useNavigation()
   const now = container.clock.now()
   const today = useAsync(() => (child ? container.getToday.execute(child.id) : Promise.resolve(null)), [container, child?.id])
@@ -39,7 +40,8 @@ export function TodayScreen() {
   const pending = (events.data ?? []).filter((e) => awaitingReply(e, now))
   const next = (events.data ?? []).find((e) => e.end.getTime() >= now.getTime() && !e.needsReply) ?? null
 
-  const refresh = () => { today.refresh(); events.refresh(); photos.refresh(); health.refresh() }
+  const unread = useAsync(() => container.alerts.unread(), [container, child?.id])
+  const refresh = () => { unread.refresh(); today.refresh(); events.refresh(); photos.refresh(); health.refresh() }
   const actions: ReadonlyArray<{ icon: IconName; label: string; tone: 'brand' | 'sun' | 'berry' | 'leaf'; go: () => void }> = child ? [
     { icon: 'qr-code', label: 'Pickup pass', tone: 'brand', go: () => navigation.navigate('PickupPass') },
     { icon: 'stethoscope', label: 'Health', tone: 'leaf', go: () => navigation.navigate('Health') },
@@ -48,7 +50,7 @@ export function TodayScreen() {
   ] : []
 
   return (
-    <Screen tab title={nursery.data?.name ?? 'Today'} eyebrow="Today" right={<IconButton icon="bell" label={pending.length ? `${pending.length} to reply` : 'Notifications'} onPress={() => (pending.length ? navigation.navigate('Event', { eventId: pending[0].id }) : navigation.navigate('Tabs', { screen: 'CalendarTab' }))} />} refreshing={today.refreshing} onRefresh={refresh} gap={space[5]}>
+    <Screen tab title={nursery.data?.name ?? 'Today'} eyebrow="Today" right={<View><IconButton icon="bell" label={(unread.data ?? 0) > 0 ? `${unread.data} new alerts` : 'Alerts'} onPress={() => navigation.navigate('Alerts')} />{(unread.data ?? 0) > 0 ? <View pointerEvents="none" style={{ position: 'absolute', top: 2, right: 2, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: c.berry, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}><Text variant="caption" style={{ color: '#fff', fontSize: 11, lineHeight: 14 }}>{unread.data}</Text></View> : null}</View>} refreshing={today.refreshing} onRefresh={refresh} gap={space[5]}>
       <View style={{ gap: space[1] }}>
         <Text variant="footnote" color="muted" weight="600" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>{longDate(now)}</Text>
         <Text variant="title1" accessibilityRole="header">{greeting(now)}{first ? `, ${first}` : ''}</Text>

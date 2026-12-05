@@ -1,6 +1,6 @@
 import React from 'react'
 import {
-  ArrowUp, Backpack, Baby, Banknote, Bell, BookHeart, Brain, Calendar, CalendarDays, CalendarX, Camera, Check, ChevronLeft, ChevronRight, CircleCheck, CirclePlay, Circle, CircleDot,
+  ArrowUp, Backpack, Baby, Banknote, Bell, BookHeart, Brain, Calendar, CalendarDays, CalendarX, Camera, Check, ChevronLeft, ChevronRight, CircleCheck, CirclePlay, Circle, CircleDot, Contact,
   Clock, CloudOff, Ellipsis, FileText, Flag, Footprints, Gift, HeartPulse, Hourglass, Image, Images, Info, Landmark, Leaf, Lock, LogIn, LogOut, MapPin, MessageCircle, Minus, Moon, Palette, PartyPopper,
   Phone, Pill, Plus, Printer, QrCode, ReceiptText, RefreshCw, School, Send, Share2, ShieldCheck, Smartphone, Sparkles, Star, StickyNote, Stethoscope, Sun, Sunrise, Trophy, Users, Utensils, Wallet, X,
   Thermometer, Syringe, TriangleAlert, WifiOff, ShieldAlert, Salad, BellRing, Activity,
@@ -16,7 +16,7 @@ const glyphs = {
   camera: Camera, check: Check, 'chevron-left': ChevronLeft, 'chevron-right': ChevronRight, 'circle-check': CircleCheck, 'circle-play': CirclePlay, circle: Circle, 'circle-dot': CircleDot,
   clock: Clock, 'cloud-off': CloudOff, ellipsis: Ellipsis, 'file-text': FileText, flag: Flag, footprints: Footprints, gift: Gift, 'heart-pulse': HeartPulse, hourglass: Hourglass, image: Image, images: Images,
   info: Info, landmark: Landmark, leaf: Leaf, lock: Lock, 'log-in': LogIn, 'log-out': LogOut, 'map-pin': MapPin, 'message-circle': MessageCircle, minus: Minus, moon: Moon, palette: Palette,
-  'party-popper': PartyPopper, phone: Phone, pill: Pill, plus: Plus, printer: Printer, 'qr-code': QrCode, 'receipt-text': ReceiptText, 'refresh-cw': RefreshCw, school: School, send: Send, 'share-2': Share2,
+  'party-popper': PartyPopper, phone: Phone, pill: Pill, plus: Plus, printer: Printer, 'qr-code': QrCode, 'id-card': Contact, 'receipt-text': ReceiptText, 'refresh-cw': RefreshCw, school: School, send: Send, 'share-2': Share2,
   'shield-check': ShieldCheck, smartphone: Smartphone, sparkles: Sparkles, star: Star, 'sticky-note': StickyNote, stethoscope: Stethoscope, sun: Sun, sunrise: Sunrise, trophy: Trophy, users: Users,
   utensils: Utensils, wallet: Wallet, x: X,
   'volume-2': Volume2, 'volume-x': VolumeX, flame: Flame, target: Target, 'graduation-cap': GraduationCap, heart: Heart, square: Square, triangle: Triangle, timer: Timer, 'gamepad-2': Gamepad2,

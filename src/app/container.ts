@@ -2,6 +2,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { config } from './config'
 import { ApiClient, SessionEvents } from '../infrastructure/http/ApiClient'
+import { HttpAlerts, NoAlerts } from '../infrastructure/http/HttpAlerts'
+import { PushRegistration } from '../infrastructure/device/PushRegistration'
 import { HttpBillingRepository } from '../infrastructure/http/HttpBillingRepository'
 import { HttpChildRepository } from '../infrastructure/http/HttpChildRepository'
 import { HttpDailySheetRepository } from '../infrastructure/http/HttpDailySheetRepository'
@@ -91,6 +93,10 @@ export function buildContainer() {
     listChildren: new ListChildren(children),
     getToday: new GetToday(sheets, clock),
     listPhotos: new ListPhotos(photos),
+    alerts: config.demo ? new NoAlerts() : new HttpAlerts(api, AsyncStorage),
+    push: new PushRegistration(api),
+    /** The child's ID card pictures the front desk saved; null until they exist. */
+    cardSource: (childId: string, side: 'front' | 'back') => (config.demo ? Promise.resolve(null) : api.imageSource(`/children/${childId}/card/${side}`)),
     listThreads: new ListThreads(messages),
     readThread: new ReadThread(messages),
     sendMessage: new SendMessage(messages),

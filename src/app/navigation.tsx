@@ -7,6 +7,8 @@ import { AbsenceScreen } from '../presentation/screens/AbsenceScreen'
 import { AuthScreen } from '../presentation/screens/AuthScreen'
 import { CalendarScreen } from '../presentation/screens/CalendarScreen'
 import { CollectorsScreen } from '../presentation/screens/CollectorsScreen'
+import { AlertsScreen } from '../presentation/screens/AlertsScreen'
+import { IdCardScreen } from '../presentation/screens/IdCardScreen'
 import { EventScreen } from '../presentation/screens/EventScreen'
 import { KidsScreen } from '../presentation/screens/KidsScreen'
 import { LearnScreen } from '../presentation/screens/LearnScreen'
@@ -86,6 +88,8 @@ export function AppNavigation() {
             <Root.Screen name="Insights" component={InsightsScreen} />
             <Root.Screen name="Notifications" component={NotificationsScreen} />
             <Root.Screen name="Collectors" component={CollectorsScreen} />
+            <Root.Screen name="IdCard" component={IdCardScreen} />
+            <Root.Screen name="Alerts" component={AlertsScreen} />
             <Root.Screen name="Security" component={SecurityScreen} />
             <Root.Screen name="Event" component={EventScreen} options={{ presentation: 'modal' }} />
             <Root.Screen name="Receipt" component={ReceiptScreen} options={{ presentation: 'modal' }} />
